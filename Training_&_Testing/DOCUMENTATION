@@ -1,0 +1,33 @@
+Python 3.11
+Ollama
+ffmpeg 
+eSpeak NG
+ollama pull llama3.1:8b
+chatterbox-tts resemble-perth
+faster-whisper sounddevice numpy requests duckduckgo-search ollama torchaudio
+pyaudio
+
+ffmpeg -i "\Stellaris_Advisor_Voices_-_Authoritarian.mp3" -ss 10 -t 20 -ar 22050 -ac 1 "voice_sample.wav"
+
+Ran a test clone and concluded working
+
+Moving on to voice to voice 
+
+
+NEW PLAN, Using google colab to speed things up and train piper with chatterbox
+echo "The galaxy holds many secrets waiting to be discovered." | piper --model "D:\GIthub\Repos\AI-Assistant\Piper\training\Downloaded\en_US-stellaris-medium.onnx" --output_file "D:\Github\Repos\AI-Assistant\Piper\training\test_output.wav"
+
+Gave up on google colab for chatterbox but will still use it for piper, can't switch python version at all.
+
+Used local Chatterbox to simulate 103 different sentences using voice_sample
+
+Will now train ryan piper on data plus generated data on google colab GPU T4
+
+TensorBoard used to track
+
+Used to train:
+python -m piper.train fit --data.voice_name "stellaris" --data.csv_path "D:\Github\Repos\AI-Assistant\Piper\training\metadata.csv" --data.audio_dir "D:\Github\Repos\AI-Assistant\Piper\training\wav" --model.sample_rate 22050 --data.espeak_voice "en-us" --data.cache_dir "D:\Github\Repos\AI-Assistant\Piper\training\cache" --data.config_path "D:\Github\Repos\AI-Assistant\Piper\training\config.json" --data.batch_size 4 --ckpt_path "D:\GIthub\Repos\AI-Assistant\Piper\training\Downloaded\It.4\latest_checkpoint.ckpt" --trainer.max_epochs 6000 --trainer.log_every_n_steps 1 --trainer.check_val_every_n_epoch 10 --trainer.default_root_dir "D:\Github\Repos\AI-Assistant\Piper\training\output"
+
+Used to export:
+python -m piper.train.export_onnx --checkpoint "D:\GIthub\Repos\AI-Assistant\Piper\training\Downloaded\It.4\latest_checkpoint.ckpt" --output-file "D:\GIthub\Repos\AI-Assistant\Piper\training\Downloaded\It.4\en_US-stellaris-medium.onnx"
+
